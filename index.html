@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Государственный реестр КПК — справочник</title>
-<meta name="description" content="Справочный снимок государственного реестра кредитных потребительских кооперативов Банка России. Поиск по ИНН, ОГРН, наименованию, домену. Проверка КПК перед вступлением или передачей сбережений: статус, ограничения деятельности, контакты.">
+<meta name="description" content="Справочный снимок государственного реестра кредитных потребительских кооперативов Банка России. Проверка КПК перед вступлением или передачей сбережений: ИНН, ОГРН, наименование, статус, ограничения деятельности, даты начала и прекращения действия права, контакты. Пустое поле ограничения не означает отсутствие ограничений. Обычные КПК и СКПК — разные реестры ЦБ.">
 <link rel="canonical" href="https://prog815.github.io/kpk-registry/">
 <meta property="og:title" content="Государственный реестр КПК — справочник">
-<meta property="og:description" content="Проверка кредитного потребительского кооператива по данным Банка России: ИНН, ОГРН, статус, ограничения деятельности, дата начала и прекращения права, контакты.">
+<meta property="og:description" content="Проверка кредитного потребительского кооператива по данным Банка России: ИНН, ОГРН, статус, ограничения деятельности, дата начала и прекращения действия права, контакты. Ограничение выводится рядом со статусом; пустое поле ограничения не трактуется как отсутствие ограничений.">
 <meta property="og:url" content="https://prog815.github.io/kpk-registry/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Государственный реестр кредитных потребительских кооперативов (КПК)",
-  "description": "Справочный снимок открытых данных Банка России о кредитных потребительских кооперативах: реквизиты (ИНН, ОГРН, наименование, адрес), статус (действующий/недействующий), дата начала и прекращения действия права, сведения об ограничении деятельности, контакты (сайты, телефоны, email).",
+  "description": "Справочный снимок открытых данных Банка России о кредитных потребительских кооперативах: реквизиты юридического лица (ИНН, ОГРН, полное и сокращённое наименование, адрес), статус (действующий/недействующий), дата начала действия права, дата прекращения действия права, сведения об ограничении деятельности, контакты (сайты, домены, телефоны, email). Сведения об ограничении деятельности присутствуют только у действующих кооперативов; пустое значение не означает отсутствие ограничений. Обычные кредитные потребительские кооперативы (КПК) и сельскохозяйственные кредитные потребительские кооперативы (СКПК) — разные реестры Банка России; справочник не смешивает их.",
   "url": "https://prog815.github.io/kpk-registry/",
   "isPartOf": {
     "@type": "WebSite",
@@ -291,9 +291,10 @@
     display:inline-flex; align-items:center; gap:6px;
     font-size:12px; font-weight:500; color:var(--muted);
     background:var(--bg); border:1px solid var(--line);
-    border-radius:6px; padding:6px 10px; cursor:not-allowed;
-    opacity:.7; font-family:inherit; margin-top:4px;
+    border-radius:6px; padding:6px 10px; cursor:pointer;
+    opacity:.9; font-family:inherit; margin-top:4px; text-decoration:none;
   }
+  .cross-link-btn:hover{border-color:var(--brand); color:var(--brand); text-decoration:none}
 
   .share-slot{display:inline-flex}
   .share-slot klassik-share{display:inline-flex; align-items:center}
@@ -368,7 +369,7 @@
 <div class="wrap">
   <header class="hero">
     <h1>Государственный реестр кредитных потребительских кооперативов</h1>
-    <p class="sub">Справочный снимок реестра Банка России. Проверьте КПК перед вступлением или передачей сбережений: введите ИНН, ОГРН или название — увидите статус, ограничения деятельности и контакты.</p>
+    <p class="sub">Справочный снимок реестра Банка России. Проверьте КПК перед вступлением или передачей сбережений: введите ИНН, ОГРН или название — увидите статус, ограничения деятельности и контакты. Пустое поле ограничения не означает отсутствие ограничений: справочник показывает только данные выгрузки на дату снимка.</p>
   </header>
 
   <noscript>
@@ -381,7 +382,7 @@
     <div class="searchbar">
       <input id="q" type="text" autocomplete="off" spellcheck="false"
              placeholder="Введите ИНН, ОГРН, название или домен..."
-             title="Точный поиск: 10 цифр — ИНН, 13 цифр — ОГРН, домен — по сайту кооператива.">
+             title="Точный поиск: 10 цифр — ИНН, 13 цифр — ОГРН, домен или ссылка — по сайту кооператива. Статус выбирается фильтром ниже.">
     </div>
     <div class="filters">
       <select id="status-filter" title="Фильтр по статусу кооператива"></select>
@@ -416,16 +417,16 @@
       </div>
       <div>
         <div class="row-label">Первоисточники для сверки:</div>
-        <a href="https://www.cbr.ru/admissionfinmarket/navigator/kpk/" target="_blank" rel="noopener">Кредитные потребительские кооперативы на сайте Банка России</a> ·
-        <a href="https://github.com/prog815/kpk-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника">О справочнике</a>
+        <a href="https://cbr.ru/admissionfinmarket/navigator/kpk/" target="_blank" rel="noopener">Кредитные потребительские кооперативы на сайте Банка России</a> ·
+        <a href="https://github.com/prog815/kpk-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника (откроется текст README)">О справочнике</a>
       </div>
       <div>
         <div class="row-label">Смежные справочники:</div>
-        <a href="https://prog815.github.io/skpk-registry/" title="Государственный реестр сельскохозяйственных КПК">Реестр СКПК (сельскохозяйственные кооперативы)</a>
+        <a href="https://prog815.github.io/skpk-registry/" target="_blank" rel="noopener" title="Государственный реестр сельскохозяйственных КПК">Реестр СКПК (сельскохозяйственные кооперативы)</a>
       </div>
       <div>
         <div class="row-label">Экосистема проектов:</div>
-        <a href="https://prog815.github.io/" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
+        <a href="https://prog815.github.io/" target="_blank" rel="noopener" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
       </div>
       <div>
         <div class="row-label">Обсуждение проекта и обратная связь:</div>
@@ -433,15 +434,16 @@
         <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener">Telegram</a> ·
         <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener">MAX</a> ·
         <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a> ·
-        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X (Twitter)</a>
+        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X</a>
       </div>
     </div>
 
     <p class="disc">
       Справочный снимок государственного реестра кредитных потребительских кооперативов Банка России.<br><br>
-      Главный сценарий — проверка КПК перед вступлением или передачей сбережений: по ИНН, ОГРН или названию справочник покажет статус кооператива, дату начала и прекращения права, ограничения деятельности и контакты из выгрузки ЦБ.<br><br>
+      Главный сценарий — проверка КПК перед вступлением или передачей сбережений: по ИНН, ОГРН или названию справочник покажет статус кооператива, дату начала и прекращения действия права, ограничения деятельности и контакты из выгрузки ЦБ.<br><br>
       Ограничения деятельности выводятся рядом со статусом. Запись может быть в списке действующих и при этом содержать ограничение — это нормальная ситуация. Если в выгрузке ограничение не указано, справочник так и пишет: «В выгрузке ограничение не указано», без вывода об его отсутствии.<br><br>
       Это реестр обычных кредитных потребительских кооперативов. Сельскохозяйственные кредитные кооперативы (СКПК) Банк России ведёт отдельным реестром — он тоже есть в экосистеме.<br><br>
+      Карточка недействующего кооператива хранит сведения на дату прекращения действия права из выгрузки ЦБ.<br><br>
       Данные обновляются ежедневно.
     </p>
   </footer>
@@ -466,8 +468,12 @@
   var currentPureId = false;
 
   var DEFAULT_STATUS = 'Действующий';
+  var INACTIVE_STATUS = 'Недействующий';
   var ALL_STATUS = 'Все статусы';
   var effectiveDefaultStatus = DEFAULT_STATUS;
+
+  // Миграция на хаб: данные читаются отсюда (тот же origin => CORS не нужен)
+  var HUB_DATA = 'https://prog815.github.io/data/kpk/';
 
   var els = {
     q: document.getElementById('q'),
@@ -498,6 +504,80 @@
     if(m10 === 1 && m100 !== 11) return one;
     if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
     return many;
+  }
+
+  // Устойчивое форматирование даты: DD.MM.YYYY проходит как есть, ISO YYYY-MM-DD переформатируется
+  function formatDate(s){
+    if(!s) return '';
+    s = String(s).trim();
+    if(s.indexOf('T') !== -1) s = s.split('T')[0];
+    if(/^\d{2}\.\d{2}\.\d{4}$/.test(s)) return s;
+    var p = s.split('-');
+    if(p.length === 3 && /^\d{4}$/.test(p[0]) && /^\d{2}$/.test(p[1]) && /^\d{2}$/.test(p[2])) {
+      return p[2] + '.' + p[1] + '.' + p[0];
+    }
+    return s;
+  }
+
+  // Извлекает hostname из ссылки, домена, www-домена, URL с путём, query, hash, портом или грязного scheme-значения.
+  function extractHostFromToken(token){
+    var s = String(token == null ? '' : token).trim();
+    if(!s) return '';
+
+    // Убираем схему: https://, http://, ftp://, mailto:, а также грязные варианты вида "http: example.ru".
+    s = s.replace(/^[a-z][a-z0-9+.-]*:\s*\/{0,2}/i, '');
+
+    // Отрезаем path / query / hash.
+    s = s.split(/[\/?#]/)[0];
+
+    // Убираем userinfo, если вдруг прислали user:pass@host.
+    s = s.split('@').pop();
+
+    // Убираем порт.
+    s = s.replace(/:\d+$/, '');
+
+    // Убираем хвостовые точки.
+    s = s.replace(/\.+$/, '');
+
+    return s.toLowerCase();
+  }
+
+  function domainKey(d){
+    return extractHostFromToken(d).replace(/^www\./, '');
+  }
+
+  function isEmailLike(s){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s == null ? '' : s).trim());
+  }
+
+  function isDomainLike(host){
+    var h = String(host == null ? '' : host).trim().toLowerCase();
+    if(!h) return false;
+    if(h.indexOf('.') === -1) return false;
+    if(/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(h)) return false;
+    if(/^[\d.]+$/.test(h)) return false;
+    if(!/[a-zа-яё]/i.test(h)) return false;
+    return /^(?:[a-zа-яё0-9-]+\.)+[a-zа-яё]{2,}$/i.test(h);
+  }
+
+  function siteHref(s){
+    var str = String(s == null ? '' : s).trim().replace(/\s+/g, '');
+    if(!str) return '';
+
+    var m = str.match(/^([a-z][a-z0-9+.-]*):\/{0,2}(.*)$/i);
+    if(m){
+      var scheme = m[1].toLowerCase();
+      var rest = m[2].replace(/^\/+/, '');
+      if((scheme === 'http' || scheme === 'https') && rest){
+        return scheme + '://' + rest;
+      }
+    }
+
+    return 'http://' + str;
+  }
+
+  function emailHref(e){
+    return 'mailto:' + String(e == null ? '' : e).replace(/\s+/g, '');
   }
 
   function highlight(text, tokens){
@@ -538,13 +618,23 @@
   }
 
   function parseQuery(q){
-    return normName(q).split(/\s+/).filter(Boolean).map(function(t){
+    var rawTokens = String(q == null ? '' : q).trim().split(/\s+/).filter(Boolean);
+
+    return rawTokens.map(function(raw){
+      var t = String(raw || '').trim();
+
       if(/^\d{10}$/.test(t)) return { inn: t };
       if(/^\d{13}$/.test(t)) return { ogrn: t };
-      if(/^[a-zа-я0-9-]+(?:\.[a-zа-я0-9-]+)+$/i.test(t) && !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(t)) {
-         return { domain: t.toLowerCase().replace(/^www\./, '') };
+
+      // Email не должен превращаться в доменный exact-режим: он ищется как текст в haystack.
+      if(isEmailLike(t)) return { text: normName(t) };
+
+      var host = extractHostFromToken(t);
+      if(host && isDomainLike(host)){
+        return { domain: domainKey(host) };
       }
-      return { text: t };
+
+      return { text: normName(t) };
     });
   }
 
@@ -552,11 +642,15 @@
     return parsed.length === 1 && (parsed[0].inn || parsed[0].ogrn || parsed[0].domain);
   }
 
+  // Haystack для КПК: НЕ включает поля Статус / Категория / Лист.
+  // Включает текст ограничения, контакты и обе даты действия права.
   function recordBlob(r){
     var parts = [
       r.id, r.ogrn, r.inn,
       r.name, r.short_name, r.address,
-      r.start_date, r.stop_date, r.restriction
+      r.start_date, formatDate(r.start_date),
+      r.stop_date, formatDate(r.stop_date),
+      r.restriction
     ];
     if(r.sites && r.sites.length) parts.push(r.sites.join(' '));
     if(r.domains && r.domains.length) parts.push(r.domains.join(' '));
@@ -566,7 +660,7 @@
   }
 
   function recordMatches(r, parsed){
-    var blob = null;
+    var blob = r.blob || recordBlob(r);
     for(var i=0; i<parsed.length; i++){
       var p = parsed[i];
       if(p.inn){
@@ -577,12 +671,11 @@
         var d = p.domain;
         var found = false;
         for(var k=0; k<r.domains.length; k++){
-          var rd = r.domains[k].toLowerCase().replace(/^www\./, '');
-          if(rd === d || rd === 'www.' + d || d === 'www.' + rd) { found = true; break; }
+          var rd = domainKey(r.domains[k]);
+          if(rd === d) { found = true; break; }
         }
         if(!found) return false;
       } else {
-        if(blob === null) blob = recordBlob(r);
         if(blob.indexOf(p.text) === -1) return false;
       }
     }
@@ -612,7 +705,7 @@
 
     var prio = {};
     prio[DEFAULT_STATUS] = 0;
-    prio['Недействующий'] = 1;
+    prio[INACTIVE_STATUS] = 1;
 
     var list = Object.keys(statuses).sort(function(a,b){
       var pa = prio[a] != null ? prio[a] : 99;
@@ -677,38 +770,73 @@
     els.clearAll.style.display = (hasQuery || hasCode || filtersActive()) ? 'block' : 'none';
   }
 
+  function statusFooterLabel(st){
+    if(st === DEFAULT_STATUS) return 'действующих';
+    if(st === INACTIVE_STATUS) return 'недействующих';
+    return String(st || '').toLowerCase();
+  }
+
+  function buildHighlightTokens(){
+    var raw = String(els.q.value || '').trim().split(/\s+/).filter(Boolean);
+    var extra = [];
+
+    for(var i=0; i<currentParsed.length; i++){
+      var p = currentParsed[i];
+      if(p.domain) extra.push(p.domain);
+      else if(p.inn) extra.push(p.inn);
+      else if(p.ogrn) extra.push(p.ogrn);
+    }
+
+    return raw.concat(extra).filter(Boolean);
+  }
+
   async function boot(){
     try{
       startLoadingTicker();
 
-      var base = location.pathname.replace(/index\.html$/, '');
-      if(base.charAt(base.length - 1) !== '/') base += '/';
-
-      var raw = await loadJsonGz(base + 'kpk.json.gz');
-      META = await loadJsonGz(base + 'kpk_meta.json.gz');
+      // Чтение с хаба (миграция v2.0). Тот же origin => без CORS; cache:'no-cache' внутри loadJsonGz.
+      var raw = await loadJsonGz(HUB_DATA + 'kpk.json.gz');
+      META = await loadJsonGz(HUB_DATA + 'kpk_meta.json.gz');
 
       if(!Array.isArray(raw)) throw new Error('bad data shape');
 
       DATA = raw.map(mapRecord);
+
+      // Предвычисление haystack для ускорения поиска на большом реестре.
+      for(var i=0; i<DATA.length; i++){
+        DATA[i].blob = recordBlob(DATA[i]);
+      }
+
       populateFilters();
 
       if(META){
-        ACT_DATE = META.actualization_date || '—';
-        var n = META.records_count || DATA.length;
+        ACT_DATE = formatDate(META.actualization_date || '—') || '—';
+        var n = Number(META.records_count || DATA.length);
         var baseStats = 'В справочнике ' + fmt(n) + ' ' + plural(n, 'запись', 'записи', 'записей') + '.';
 
         var activeCount = 0;
         var inactiveCount = 0;
         var restrictCount = 0;
-        for(var i=0; i<DATA.length; i++){
-          if(DATA[i].status === 'Действующий') activeCount++;
-          else if(DATA[i].status === 'Недействующий') inactiveCount++;
-          if(DATA[i].status === 'Действующий' && DATA[i].restriction) restrictCount++;
+
+        for(var j=0; j<DATA.length; j++){
+          if(DATA[j].status === DEFAULT_STATUS) activeCount++;
+          else if(DATA[j].status === INACTIVE_STATUS) inactiveCount++;
+          if(DATA[j].status === DEFAULT_STATUS && DATA[j].restriction) restrictCount++;
+        }
+
+        var cc = META.category_counts || null;
+        if(cc && typeof cc === 'object'){
+          activeCount = Number(cc[DEFAULT_STATUS] || 0);
+          inactiveCount = Number(cc[INACTIVE_STATUS] || 0);
+        }
+
+        if(META.active_with_restriction_count != null){
+          restrictCount = Number(META.active_with_restriction_count || 0);
         }
 
         var parts = [];
-        if(activeCount) parts.push(fmt(activeCount) + ' действующих');
-        if(inactiveCount) parts.push(fmt(inactiveCount) + ' недействующих');
+        if(activeCount) parts.push(fmt(activeCount) + ' ' + statusFooterLabel(DEFAULT_STATUS));
+        if(inactiveCount) parts.push(fmt(inactiveCount) + ' ' + statusFooterLabel(INACTIVE_STATUS));
         if(restrictCount) parts.push(fmt(restrictCount) + ' с ограничениями деятельности');
 
         els.footstats.textContent = baseStats + (parts.length ? ' ' + parts.join(' · ') + '.' : '') + ' Все кооперативы из выгрузки.';
@@ -723,6 +851,7 @@
       var qParam = urlParams.get('q');
 
       if(codeParam){
+        // ID может быть ОГРН или fallback ИНН; показываем ВСЕ совпадения.
         var found = DATA.filter(function(r){ return r.id === codeParam; });
         if(found.length){
           activeDeepLinkCode = codeParam;
@@ -731,6 +860,7 @@
           els.q.value = codeParam;
         }
       } else if(qParam){
+        // Поддержка ?q= (шаринг поискового запроса, в т.ч. cross-link из СКПК)
         els.q.value = qParam;
       }
 
@@ -738,6 +868,7 @@
         currentParsed = parseQuery(els.q.value);
         currentPureId = isPureId(currentParsed);
         if(currentPureId){
+          // Чисто-ID-запрос обходит фильтры, чтобы дефолт «Действующий» не спрятал недействующую запись.
           els.statusFilter.value = ALL_STATUS;
         }
       }
@@ -794,6 +925,7 @@
 
     if(currentPureId){
       var p0 = currentParsed[0];
+
       if(p0.domain){
         msg = 'Домен «' + esc(p0.domain) + '» не найден в выгрузке на ' + esc(ACT_DATE) + '.';
         msg += '<br>Попробуйте другой адрес сайта, название кооператива, ИНН или ОГРН.';
@@ -802,10 +934,11 @@
         if(p0.inn){ kind = 'ИНН'; value = p0.inn; }
         else if(p0.ogrn){ kind = 'ОГРН'; value = p0.ogrn; }
         else { kind = 'запрос'; value = p0.text; }
+
         msg += '<br>Запрос «' + esc(value) + '» похож на ' + kind + '.';
-        msg += '<br>Это реестр обычных кредитных потребительских кооперативов, не сельскохозяйственных (СКПК). Возможно, кооператив ещё не включён в реестр или указан другой ИНН/ОГРН.';
+        msg += '<br>Это реестр обычных кредитных потребительских кооперативов, не сельскохозяйственных (СКПК). Возможно, кооператив ещё не включён в реестр или указан другой ИНН / ОГРН.';
         msg += '<div class="noresult_actions">';
-        msg += '<a class="cross-link-btn" href="https://prog815.github.io/skpk-registry/?q=' + encodeURIComponent(value) + '" title="Открыть поиск в реестре СКПК">🌾 Поискать в реестре СКПК</a>';
+        msg += '<a class="cross-link-btn" href="https://prog815.github.io/skpk-registry/?q=' + encodeURIComponent(value) + '" target="_blank" rel="noopener" title="Открыть поиск в реестре СКПК">🌾 Поискать в реестре СКПК</a>';
         msg += '</div>';
       }
     } else if(filtersActive()){
@@ -834,7 +967,7 @@
 
     var end = Math.min(view.shown + PAGE, total);
     var html = [];
-    var queryTokens = els.q.value.trim().split(/\s+/).filter(Boolean);
+    var queryTokens = buildHighlightTokens();
 
     for(var i=view.shown; i<end; i++){
       html.push(cardHTML(view.list[i], queryTokens));
@@ -883,13 +1016,13 @@
 
   function statusBadgeHTML(r){
     var html = '';
-    if(r.status === 'Действующий'){
+    if(r.status === DEFAULT_STATUS){
       html += '<span class="status-badge status-active" title="Действующий кооператив по данным выгрузки Банка России">🟢 Действующий</span>';
       if(r.restriction){
         html += '<span class="status-badge status-restrict" title="Есть сведения об ограничении деятельности">🟠 Есть ограничение</span>';
       }
     } else {
-      html += '<span class="status-badge status-inactive" title="Кооператив исключён из реестра">🔴 Недействующий</span>';
+      html += '<span class="status-badge status-inactive" title="Кооператив исключён из реестра">🔴 ' + esc(r.status || INACTIVE_STATUS) + '</span>';
     }
     return html;
   }
@@ -897,6 +1030,12 @@
   function detailRow(lbl, val, title, queryTokens){
     if(!val) return '';
     return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(val, queryTokens) + '</span></div>';
+  }
+
+  function detailDateRow(lbl, val, title, queryTokens){
+    var d = formatDate(val);
+    if(!d) return '';
+    return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(d, queryTokens) + '</span></div>';
   }
 
   function cardHTML(r, queryTokens){
@@ -913,8 +1052,8 @@
     if(r.restriction) shareLines.push('Ограничение: ' + r.restriction);
     if(r.inn) shareLines.push('ИНН: ' + r.inn);
     if(r.ogrn) shareLines.push('ОГРН: ' + r.ogrn);
-    if(r.start_date) shareLines.push('Дата начала права: ' + r.start_date);
-    if(r.stop_date) shareLines.push('Дата прекращения права: ' + r.stop_date);
+    if(r.start_date) shareLines.push('Дата начала действия права: ' + formatDate(r.start_date));
+    if(r.stop_date) shareLines.push('Дата прекращения действия права: ' + formatDate(r.stop_date));
     if(r.address) shareLines.push('Адрес: ' + r.address);
     if(r.sites && r.sites.length) shareLines.push('Сайты: ' + r.sites.join(', '));
     if(r.phones && r.phones.length) shareLines.push('Телефоны: ' + r.phones.join(', '));
@@ -937,15 +1076,15 @@
     }
 
     details.push(detailRow('Сокращённое наименование:', r.short_name, 'Сокращённое наименование', queryTokens));
-    details.push(detailRow('Дата начала действия права:', r.start_date, 'Дата начала действия права кооператива', queryTokens));
+    details.push(detailDateRow('Дата начала действия права:', r.start_date, 'Дата начала действия права кооператива', queryTokens));
     if(r.stop_date){
-      details.push(detailRow('Дата прекращения действия права:', r.stop_date, 'Дата прекращения действия права', queryTokens));
+      details.push(detailDateRow('Дата прекращения действия права:', r.stop_date, 'Дата прекращения действия права', queryTokens));
     }
     details.push(detailRow('Адрес:', r.address, 'Адрес юридического лица', queryTokens));
 
-    // Блок ограничения для действующих (рядом со статусом — в карточке)
+    // Блок ограничения для действующих: рядом со статусом, не внизу карточки.
     var restrictHtml = '';
-    if(r.status === 'Действующий'){
+    if(r.status === DEFAULT_STATUS){
       if(r.restriction){
         restrictHtml = '<div class="restrict-block" title="Сведения об ограничении деятельности из выгрузки Банка России">' +
           '<div class="restrict-label">⚠️ Ограничение деятельности</div>' +
@@ -956,25 +1095,27 @@
       }
     }
 
-    // Красная плашка для недействующих
+    // Красная плашка для недействующих: одна ветка + fallback.
     var warnHtml = '';
-    if(r.status === 'Недействующий'){
-      var stopText = r.stop_date ? 'Дата прекращения действия права: ' + r.stop_text : 'Дата прекращения действия права в выгрузке не указана';
-      // Правка: используем r.stop_date
-      stopText = r.stop_date ? 'Дата прекращения действия права: ' + r.stop_date : 'Дата прекращения действия права в выгрузке не указана';
+    if(r.status === INACTIVE_STATUS){
+      var stopDate = formatDate(r.stop_date);
+      var stopText = stopDate ? 'Дата прекращения действия права: ' + stopDate : 'Дата прекращения действия права в выгрузке не указана';
       warnHtml = '<div class="warn-block" title="Кооператив исключён из реестра Банка России">⚠️ Кооператив исключён из реестра Банка России.<br>' + esc(stopText) + '</div>';
     }
 
-    var contactsHtml = '';
-    
+    var contactsBlocks = [];
+
     if(r.sites && r.sites.length){
       var siteChips = [];
       for(var k=0; k<r.sites.length; k++){
         var s = r.sites[k];
-        var href = s.startsWith('http') ? s : 'http://' + s;
+        var href = siteHref(s);
+        if(!href) continue;
         siteChips.push('<a class="chip-link" href="' + esc(href) + '" target="_blank" rel="noopener nofollow" title="Открыть сайт ' + esc(s) + '">' + highlight(s, queryTokens) + '</a>');
       }
-      contactsHtml += '<div title="Официальные сайты из выгрузки Банка России"><span class="lbl">Сайты:</span><div class="chips-list">' + siteChips.join('') + '</div></div>';
+      if(siteChips.length){
+        contactsBlocks.push('<div title="Официальные сайты из выгрузки Банка России"><span class="lbl">Сайты:</span><div class="chips-list">' + siteChips.join('') + '</div></div>');
+      }
     }
 
     if(r.domains && r.domains.length){
@@ -982,7 +1123,7 @@
       for(var k=0; k<r.domains.length; k++){
         domChips.push('<span class="chip" title="Домен">' + highlight(r.domains[k], queryTokens) + '</span>');
       }
-      contactsHtml += '<div title="Домены сайтов"><span class="lbl">Домены:</span><div class="chips-list">' + domChips.join('') + '</div></div>';
+      contactsBlocks.push('<div title="Домены сайтов"><span class="lbl">Домены:</span><div class="chips-list">' + domChips.join('') + '</div></div>');
     }
 
     if(r.phones && r.phones.length){
@@ -992,17 +1133,19 @@
         var telHref = 'tel:' + ph.replace(/[^\d+]/g, '');
         phChips.push('<a class="chip-link" href="' + esc(telHref) + '" title="Позвонить по номеру ' + esc(ph) + '">' + highlight(ph, queryTokens) + '</a>');
       }
-      contactsHtml += '<div title="Контактные телефоны"><span class="lbl">Телефоны:</span><div class="chips-list">' + phChips.join('') + '</div></div>';
+      contactsBlocks.push('<div title="Контактные телефоны"><span class="lbl">Телефоны:</span><div class="chips-list">' + phChips.join('') + '</div></div>');
     }
 
     if(r.emails && r.emails.length){
       var emChips = [];
       for(var k=0; k<r.emails.length; k++){
         var em = r.emails[k];
-        emChips.push('<a class="chip-link" href="mailto:' + esc(em) + '" title="Написать на ' + esc(em) + '">' + highlight(em, queryTokens) + '</a>');
+        emChips.push('<a class="chip-link" href="' + esc(emailHref(em)) + '" title="Написать на ' + esc(em) + '">' + highlight(em, queryTokens) + '</a>');
       }
-      contactsHtml += '<div title="Адреса электронной почты"><span class="lbl">Email:</span><div class="chips-list">' + emChips.join('') + '</div></div>';
+      contactsBlocks.push('<div title="Адреса электронной почты"><span class="lbl">Email:</span><div class="chips-list">' + emChips.join('') + '</div></div>');
     }
+
+    var contactsHtml = contactsBlocks.length ? '<div class="details-grid">' + contactsBlocks.join('') + '</div>' : '';
 
     return '<article class="card' + (isHighlight ? ' highlight' : '') + '">' +
       '<div class="row1">' +
@@ -1057,6 +1200,8 @@
         showToast('Скопировано: ' + id);
         try { if(window.ym) window.ym(105817342, 'reachGoal', 'kpk_copy_id'); } catch(e){}
         try { if(window.gtag) window.gtag('event', 'copy_id', { id: id, registry: 'kpk' }); } catch(e){}
+      }).catch(function(){
+        showToast('Не удалось скопировать');
       });
       return;
     }
